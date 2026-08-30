@@ -1,0 +1,454 @@
+<html>
+  <head>
+    <title>JOB REGISTRATION PAGE</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link rel="stylesheet" href="./html_project.css" />
+    <script>
+      function validation_func() {
+        const name = document.job_reg_form.name.value.trim();
+
+        const password = document.job_reg_form.password.value;
+
+        const confirm_pw = document.job_reg_form.conf_password.value;
+
+        const date_of_birth = document.job_reg_form.dob.value;
+
+        const resume = document.job_reg_form.resume.value;
+
+        const exp_letter_inp = document.getElementById("exp_letter");
+
+        const pri_email = document.job_reg_form.primary_email.value.trim();
+
+        const sec_email = document.job_reg_form.secondary_email.value.trim();
+
+        const linkedin_pr_url = document.job_reg_form.linkedin_url.value.trim();
+
+        const mobile_number = document.job_reg_form.mobile_no.value.trim();
+
+        const work_experience = document.job_reg_form.work_exp.value;
+
+        const selected_locs = document.querySelectorAll(
+          'input[name="locations"]:checked',
+        );
+
+        // NAME
+        if (name === "") {
+          alert("Name cannot be empty.. Please enter Name!");
+          return false;
+        } else if (name.length < 3) {
+          alert("Name should be minimum of 3 characters!!");
+          return false;
+        } else if (name.length > 10) {
+          alert("Name can be maximum of 10 characters only!!");
+          return false;
+        }
+
+        // PASSWORD
+        if (password === "") {
+          alert("Password cannot be empty!");
+          return false;
+        }
+
+        const password_pattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,}$/;
+
+        if (!password_pattern.test(password)) {
+          alert(
+            "Password must contain at least 10 characters, one uppercase letter, one lowercase letter, and one number!",
+          );
+          return false;
+        }
+
+        // CONFIRM PASSWORD
+        if (confirm_pw === "") {
+          alert("Confirm password input cannot be empty!");
+          return false;
+        }
+
+        if (password != confirm_pw) {
+          alert("Password and Confirm Password Inputs must be SAME!");
+          return false;
+        }
+
+        if (!password_pattern.test(confirm_pw)) {
+          alert(
+            "Confirm Password must contain at least 10 characters, one uppercase letter, one lowercase letter, and one number!",
+          );
+          return false;
+        }
+
+        // DATE OF BIRTH
+        if (date_of_birth === "") {
+          alert(
+            "Date of Birth cannot be empty... Please select Date of Birth!",
+          );
+          return false;
+        }
+
+        // UPLOAD RESUME
+        const resume_inp = document.job_reg_form.resume;
+
+        if (resume_inp.files.length === 0) {
+          alert("Resume is mandatory... Please Upload Your Resume!");
+          return false;
+        }
+
+        const upld_file = resume_inp.files[0];
+
+        if (upld_file.type !== "application/pdf") {
+          alert("Invalid file format! Please upload only pdf Files!");
+          return false;
+        }
+
+        // EXPERIENCE LETTER
+        if (exp_letter_inp.files.length > 0) {
+          const exp_ltr_file = exp_letter_inp.files[0];
+
+          if (exp_ltr_file.type !== "application/pdf") {
+            alert("Invalid File Format... Please upload only pdf type files!");
+            return false;
+          }
+        }
+
+        // PRIMARY EMAIL ADDRESS
+        if (pri_email === "") {
+          alert("Primary Email ID Input cannot be EMPTY!");
+          return false;
+        }
+
+        const email_pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!email_pattern.test(pri_email)) {
+          alert(
+            "Invalid Primary Email ID Format!! Please Check and try again!!",
+          );
+          return false;
+        }
+
+        // SECONDARY EMAIL ADDRESS
+        if (sec_email === "") {
+          alert("Secondary Email ID Input cannot be EMPTY!");
+          return false;
+        }
+
+        if (!email_pattern.test(sec_email)) {
+          alert(
+            "Invalid Secondary Email ID Format! Please Check and try again!",
+          );
+          return false;
+        }
+
+        // LINKEDIN PROFILE URL
+        if (linkedin_pr_url === "") {
+          alert("LinkedIn Profile URL Input cannot be EMPTY!");
+          return false;
+        }
+
+        const linkedin_url_pattern =
+          /^(https?:\/\/)?(www\.)?linkedin\.com\/in\/[a-zA-Z0-9_-]+\/?$/i;
+
+        if (!linkedin_url_pattern.test(linkedin_pr_url)) {
+          alert("Invalid LinkedIn URL Format... Please check and try again!");
+          return false;
+        }
+
+        // MOBILE NUMBER
+        if (mobile_number === "") {
+          alert("Mobile Number Input cannot be EMPTY!");
+          return false;
+        }
+
+        const mobile_no_patt = /^\d{2}\d{10}$/;
+
+        if (!mobile_no_patt.test(mobile_number)) {
+          alert(
+            "Invalid Mobile Number Format! Please check and try again!!! (e.g., 911234567890)",
+          );
+          return false;
+        }
+
+        // WORK EXPERIENCE
+        if (work_experience === "") {
+          alert("Work Experience Input cannot be EMPTY!");
+          return false;
+        }
+
+        if (work_experience < 0) {
+          alert("Work Experience cannot be a Negative Number!");
+          return false;
+        }
+
+        // SELECTED LOCATIONS
+        if (selected_locs.length === 0) {
+          alert("Please select at least one Preferred Job Location");
+          return false;
+        }
+
+        return true;
+      }
+    </script>
+  </head>
+  <body background="background_image.jpg">
+    <center>
+      <h1>JOB REGISTRATION PAGE</h1>
+      <form name="job_reg_form">
+        <label>Enter Your Name: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input
+          type="text"
+          placeholder="Your Name Here.."
+          required
+          minlength="3"
+          maxlength="10"
+        /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input
+          type="text"
+          placeholder="Your Name Here.."
+          name="name"
+        /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Enter Your Surname: </label>
+        <input type="text" disabled /><br /><br />
+
+        <label>Select Your Gender: </label>
+        <input type="radio" name="gender" checked />
+        <label>Male</label>
+        <input type="radio" name="gender" />
+        <label>Female</label><br /><br />
+
+        <label>Select All Technologies You Know: </label>
+        <input type="checkbox" name="technologies" checked />
+        <label>Java</label>
+        <input type="checkbox" name="technologies" />
+        <label>Python</label>
+        <input type="checkbox" name="technologies" />
+        <label>HTML</label><br /><br />
+
+        <input
+          type="image"
+          src="aeroplane.jpg"
+          width="100"
+          height="50"
+        /><br /><br />
+
+        <label>Set a Password: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input
+          type="password"
+          required
+          placeholder="Password.."
+          pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,}"
+        /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input
+          type="password"
+          placeholder="Password.."
+          name="password"
+        /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Confirm Your Password: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input
+          type="password"
+          required
+          placeholder="Confirm Password.."
+          pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,}"
+        /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input
+          type="password"
+          placeholder="Confirm Password.."
+          name="conf_password"
+        /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Choose Date of Birth: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input type="date" required /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input type="date" name="dob" /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Upload Your Resume: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input type="file" required accept="application/pdf" /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input type="file" name="resume" accept="application/pdf" /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Upload Experience Letter: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input type="file" accept="application/pdf" /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input type="file" id="exp_letter" /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Enter PRIMARY E-Mail Address: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input
+          type="email"
+          placeholder="Primary Email Address.."
+          required
+        /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input
+          placeholder="Primary Email Address.."
+          name="primary_email"
+        /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Enter SECONDARY E-Mail Address: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input
+          type="email"
+          placeholder="Secondary Email Address.."
+          required
+        /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input
+          placeholder="Secondary Email Address.."
+          name="secondary_email"
+        /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Enter Your LinkedIn Profile URL: </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input
+          type="url"
+          required
+          placeholder="LinkedIn Profile URL.."
+        /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input
+          type="url"
+          placeholder="LinkedIn Profile URL.."
+          name="linkedin_url"
+        /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label
+          >Enter Your Mobile Number (2-digit Country code followed by 10-digit
+          Mob. No. without spaces):
+        </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input
+          type="tel"
+          required
+          pattern="\d{2}\d{10}"
+          placeholder="Mobile Number.."
+        /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input
+          type="tel"
+          name="mobile_no"
+          placeholder="Mobile Number.."
+        /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Enter Work Experience (In No. of Years): </label>
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input
+          type="number"
+          min="0"
+          required
+          placeholder="Work Experience..."
+        /><br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input
+          type="number"
+          name="work_exp"
+          placeholder="Work Experience..."
+        /><br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <label>Remarks: </label>
+        <textarea
+          rows="10"
+          cols="30"
+          placeholder="Enter Remarks (if any).."
+        ></textarea>
+        <br /><br />
+
+        <!-- Job Locations -->
+        <label>Choose Preferred Job Locations </label><br /><br />
+
+        <!-- OLD CODE STARTS -->
+        <!-- <input type="checkbox" />
+        <label>Chennai</label>
+        <input type="checkbox" />
+        <label>Hyderabad</label>
+        <input type="checkbox" />
+        <label>Bengaluru</label>
+        <input type="checkbox" />
+        <label>Noida</label>
+        <input type="checkbox" />
+        <label>Mumbai</label>
+        <br /><br /> -->
+        <!-- OLD CODE ENDS -->
+
+        <!-- NEW CODE STARTS -->
+        <input type="checkbox" name="locations" value="Chennai" />
+        <label>Chennai</label>
+        <input type="checkbox" name="locations" value="Hyderabad" />
+        <label>Hyderabad</label>
+        <input type="checkbox" name="locations" value="Bengaluru" />
+        <label>Bengaluru</label>
+        <input type="checkbox" name="locations" value="Noida" />
+        <label>Noida</label>
+        <input type="checkbox" name="locations" value="Mumbai" />
+        <label>Mumbai</label>
+        <br /><br />
+        <!-- NEW CODE ENDS -->
+
+        <!-- QR Code -->
+        <a href="qr_code.html" target="_blank"
+          >Click Here to Pay Application Fees</a
+        ><br /><br />
+
+        <input
+          type="submit"
+          value="Register"
+          accesskey="s"
+          onclick="return validation_func();"
+        />
+
+        <input type="reset" value="Reset Form" accesskey="r" />
+      </form>
+    </center>
+  </body>
+</html>
