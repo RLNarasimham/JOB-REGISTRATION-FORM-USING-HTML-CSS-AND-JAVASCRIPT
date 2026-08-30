@@ -187,11 +187,12 @@
       }
     </script>
   </head>
-  <body background="background_image.jpg">
+  <!-- <body background="background_image.jpg"> -->
+  <body>
     <center>
-      <h1>JOB REGISTRATION PAGE</h1>
-      <form name="job_reg_form">
-        <label>Enter Your Name: </label>
+      <h1 class="reg_form_heading">JOB REGISTRATION PAGE</h1>
+      <form name="job_reg_form" class="reg_form">
+        <label class="reg_form_label">Enter Your Name: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input
@@ -211,16 +212,16 @@
         /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Enter Your Surname: </label>
+        <label class="reg_form_label">Enter Your Surname: </label>
         <input type="text" disabled /><br /><br />
 
-        <label>Select Your Gender: </label>
+        <label class="reg_form_label">Select Your Gender: </label>
         <input type="radio" name="gender" checked />
         <label>Male</label>
         <input type="radio" name="gender" />
         <label>Female</label><br /><br />
 
-        <label>Select All Technologies You Know: </label>
+        <label class="reg_form_label">Select All Technologies You Know: </label>
         <input type="checkbox" name="technologies" checked />
         <label>Java</label>
         <input type="checkbox" name="technologies" />
@@ -235,7 +236,7 @@
           height="50"
         /><br /><br />
 
-        <label>Set a Password: </label>
+        <label class="reg_form_label">Set a Password: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input
@@ -254,7 +255,7 @@
         /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Confirm Your Password: </label>
+        <label class="reg_form_label">Confirm Your Password: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input
@@ -273,7 +274,7 @@
         /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Choose Date of Birth: </label>
+        <label class="reg_form_label">Choose Date of Birth: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input type="date" required /><br /><br /> -->
@@ -283,7 +284,7 @@
         <input type="date" name="dob" /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Upload Your Resume: </label>
+        <label class="reg_form_label">Upload Your Resume: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input type="file" required accept="application/pdf" /><br /><br /> -->
@@ -293,7 +294,7 @@
         <input type="file" name="resume" accept="application/pdf" /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Upload Experience Letter: </label>
+        <label class="reg_form_label">Upload Experience Letter: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input type="file" accept="application/pdf" /><br /><br /> -->
@@ -303,7 +304,7 @@
         <input type="file" id="exp_letter" /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Enter PRIMARY E-Mail Address: </label>
+        <label class="reg_form_label">Enter PRIMARY E-Mail Address: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input
@@ -320,7 +321,7 @@
         /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Enter SECONDARY E-Mail Address: </label>
+        <label class="reg_form_label">Enter SECONDARY E-Mail Address: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input
@@ -337,7 +338,7 @@
         /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Enter Your LinkedIn Profile URL: </label>
+        <label class="reg_form_label">Enter Your LinkedIn Profile URL: </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input
@@ -355,7 +356,7 @@
         /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label
+        <label class="reg_form_label"
           >Enter Your Mobile Number (2-digit Country code followed by 10-digit
           Mob. No. without spaces):
         </label>
@@ -377,7 +378,9 @@
         /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Enter Work Experience (In No. of Years): </label>
+        <label class="reg_form_label"
+          >Enter Work Experience (In No. of Years):
+        </label>
 
         <!-- OLD CODE STARTS -->
         <!-- <input
@@ -396,7 +399,7 @@
         /><br /><br />
         <!-- NEW CODE ENDS -->
 
-        <label>Remarks: </label>
+        <label class="reg_form_label">Remarks: </label>
         <textarea
           rows="10"
           cols="30"
@@ -405,7 +408,8 @@
         <br /><br />
 
         <!-- Job Locations -->
-        <label>Choose Preferred Job Locations </label><br /><br />
+        <label class="reg_form_label">Choose Preferred Job Locations </label
+        ><br /><br />
 
         <!-- OLD CODE STARTS -->
         <!-- <input type="checkbox" />
@@ -445,9 +449,15 @@
           value="Register"
           accesskey="s"
           onclick="return validation_func();"
+          class="submit_btn"
         />
 
-        <input type="reset" value="Reset Form" accesskey="r" />
+        <input
+          type="reset"
+          class="reset_btn"
+          value="Reset Form"
+          accesskey="r"
+        />
       </form>
     </center>
   </body>

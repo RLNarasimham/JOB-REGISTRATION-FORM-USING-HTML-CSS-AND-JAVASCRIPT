@@ -1,0 +1,56 @@
+.reg_form_label {
+  color: rgb(82, 2, 135);
+  font-weight: 900;
+  font-family: sans-serif;
+}
+
+.reg_form_label,
+input {
+  padding: 5px;
+  margin-block: 3px;
+}
+
+label {
+  font-size: 25px;
+}
+
+input,
+textarea {
+  color: black;
+  border: 2px solid black;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+body {
+  background-image: url("./background_image.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.reg_form_heading {
+  color: white;
+  font-weight: 900;
+  font-family: Segoe UI;
+  width: 50%;
+  font-style: italic;
+  background-color: rgb(0, 29, 214);
+  border: 3px solid black;
+  border-radius: 10px;
+}
+
+.submit_btn,
+.reset_btn {
+  padding: 10px;
+  font-size: medium;
+  cursor: pointer;
+}
+
+.submit_btn {
+  background-color: greenyellow;
+}
+
+.reset_btn {
+  background-color: orange;
+}
