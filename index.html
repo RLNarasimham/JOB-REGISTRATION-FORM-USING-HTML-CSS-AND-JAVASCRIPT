@@ -49,12 +49,64 @@
           return false;
         }
 
-        const password_pattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,}$/;
+        if (password.length < 10) {
+          alert("Password must contain at least 10 characters!");
+          return false;
+        }
 
-        if (!password_pattern.test(password)) {
-          alert(
-            "Password must contain at least 10 characters, one uppercase letter, one lowercase letter, and one number!",
-          );
+        const hasLowerCase = (str) => {
+          for (let i = 0; i < str.length; i++) {
+            const ch = str[i];
+
+            if (ch >= "a" && ch <= "z") {
+              return true;
+            }
+          }
+
+          return false;
+        };
+
+        const hasUpperCase = (str) => {
+          let ch;
+          for (let i = 0; i < str.length; i++) {
+            ch = str[i];
+            if (ch >= "A" && ch <= "Z") {
+              return true;
+            }
+          }
+          return false;
+        };
+
+        if (!hasLowerCase(password)) {
+          alert("Password must contain at least ONE LOWERCASE LETTER!");
+          return false;
+        }
+
+        if (!hasUpperCase(password)) {
+          alert("Password must contain at least ONE UPPERCASE LETTER!");
+          return false;
+        }
+
+        const isDigit = (char) => {
+          const ch_code = char.charCodeAt(0);
+          if (ch_code >= 48 && ch_code <= 57) {
+            return true;
+          } else {
+            return false;
+          }
+        };
+
+        const hasDigit = (str) => {
+          for (i in str) {
+            if (isDigit(str[i])) {
+              return true;
+            }
+          }
+          return false;
+        };
+
+        if (!hasDigit(password)) {
+          alert("Password must contain at least ONE DIGIT!");
           return false;
         }
 
@@ -69,11 +121,18 @@
           return false;
         }
 
-        if (!password_pattern.test(confirm_pw)) {
-          alert(
-            "Confirm Password must contain at least 10 characters, one uppercase letter, one lowercase letter, and one number!",
-          );
+        if (!hasLowerCase(confirm_pw)) {
+          alert("Confirm Password must contain at least ONE LOWERCASE LETTER!");
           return false;
+        }
+
+        if (!hasUpperCase(confirm_pw)) {
+          alert("Confirm Password must contain at least ONE UPPERCASE LETTER!");
+          return false;
+        }
+
+        if (!hasDigit(confirm_pw)) {
+          alert("Confirm Password must contain at least ONE DIGIT!");
         }
 
         // DATE OF BIRTH
@@ -115,12 +174,11 @@
           return false;
         }
 
-        const email_pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!email_pattern.test(pri_email)) {
-          alert(
-            "Invalid Primary Email ID Format!! Please Check and try again!!",
-          );
+        if (!pri_email.includes("@")) {
+          alert("PRIMARY Email ID must contain '@' SYMBOL!");
+          return false;
+        } else if (!pri_email.includes(".")) {
+          alert("PRIMARY EMail ID must contain '.' SYMBOL!");
           return false;
         }
 
@@ -130,10 +188,11 @@
           return false;
         }
 
-        if (!email_pattern.test(sec_email)) {
-          alert(
-            "Invalid Secondary Email ID Format! Please Check and try again!",
-          );
+        if (!sec_email.includes("@")) {
+          alert("SECONDARY Email ID must contain '@' SYMBOL!");
+          return false;
+        } else if (!sec_email.includes(".")) {
+          alert("SECONDARY EMail ID must contain '.' SYMBOL!");
           return false;
         }
 
@@ -143,11 +202,8 @@
           return false;
         }
 
-        const linkedin_url_pattern =
-          /^(https?:\/\/)?(www\.)?linkedin\.com\/in\/[a-zA-Z0-9_-]+\/?$/i;
-
-        if (!linkedin_url_pattern.test(linkedin_pr_url)) {
-          alert("Invalid LinkedIn URL Format... Please check and try again!");
+        if (!linkedin_pr_url.includes("www.linkedin.com/")) {
+          alert("LinkedIn Profile URL must contain 'www.linkedin.com/' !");
           return false;
         }
 
